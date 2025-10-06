@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Boda — Carlos & Pareja</title>
+  <meta name="description" content="Invitación de boda de Carlos & Pareja" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fafafa; --fg:#111; --muted:#6b7280; --card:#fff; --border:#e5e7eb; --accent:#111; --accent-2:#f3f4f6;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#fff;border:none;padding:.9rem 1.2rem;border-radius:1rem;cursor:pointer;text-decoration:none;font-weight:600}
+    .btn:hover{opacity:.92}
+    header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.65);backdrop-filter:saturate(150%) blur(10px);border-bottom:1px solid var(--border)}
+    nav{height:3.2rem;display:flex;align-items:center;justify-content:space-between}
+    nav .links{display:none;gap:1rem}
+    @media(min-width:860px){nav .links{display:flex}}
+    .hero{position:relative;min-height:82vh;display:grid;place-items:center;text-align:center;color:#fff}
+    .hero::before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat}
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,.45), rgba(0,0,0,.45))}
+    .hero > *{position:relative}
+    .couple{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(36px,6vw,64px);letter-spacing:.02em}
+    .pills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:.75rem}
+    .pill{border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.15);backdrop-filter:blur(6px);border-radius:999px;padding:.4rem .8rem;font-size:.9rem}
+    .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;max-width:520px;margin:1.25rem auto 0}
+    .tile{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);padding:1rem;border-radius:1rem}
+    .tile .num{font-size:1.8rem;font-weight:700}
+    section{padding:4rem 0}
+    h2{font-size:clamp(26px,4.2vw,34px);text-align:center;margin:0 0 1.25rem}
+    .grid-3{display:grid;gap:1rem}
+    @media(min-width:900px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:1.2rem;box-shadow:0 10px 20px -15px rgba(0,0,0,.15)}
+    .muted{color:var(--muted)}
+    .split{display:grid;gap:1.25rem}
+    @media(min-width:900px){.split{grid-template-columns:1.15fr 1fr;align-items:center}}
+    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+    @media(min-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}}
+    footer{color:var(--muted);text-align:center;padding:2.5rem 0}
+    /* simple form */
+    .input, textarea, select{width:100%;border:1px solid var(--border);background:#fff;border-radius:1rem;padding:.8rem 1rem;font:inherit}
+    textarea{resize:vertical}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" style="font-weight:700">Carlos & Pareja</a>
+        <div class="links">
+          <a href="#detalles">Detalles</a>
+          <a href="#historia">Historia</a>
+          <a href="#galeria">Galería</a>
+          <a href="#rsvp">RSVP</a>
+        </div>
+        <a class="btn" href="#rsvp">Confirmar</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="container">
+      <p style="text-transform:uppercase;letter-spacing:.25em">¡Nos casamos!</p>
+      <h1 class="couple">Carlos & Pareja</h1>
+      <div class="pills">
+        <span class="pill" id="date-pill">Sábado, 20 de junio de 2026</span>
+        <span class="pill">Hacienda Las Palmas</span>
+        <span class="pill">Calle Falsa 123, Ciudad</span>
+      </div>
+      <div class="countdown" id="countdown">
+        <!-- tiles inserted by JS -->
+      </div>
+      <a class="btn" href="#rsvp" style="margin-top:1rem">Confirmar asistencia</a>
+    </div>
+  </section>
+
+  <!-- DETALLES -->
+  <section id="detalles">
+    <div class="container">
+      <h2>Detalles del evento</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="margin:.2rem 0 .4rem">Ceremonia</h3>
+          <p>17:00 hs</p>
+          <p>Hacienda Las Palmas</p>
+          <p><a href="https://maps.google.com" target="_blank">Ver mapa</a></p>
+        </div>
+        <div class="card">
+          <h3 style="margin:.2rem 0 .4rem">Recepción</h3>
+          <p>Después de la ceremonia</p>
+          <p>Salón Principal</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:.2rem 0 .4rem">Código de vestimenta</h3>
+          <p>Formal / Cocktail</p>
+          <p class="muted">Sugerencia: tonos claros</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORIA -->
+  <section id="historia">
+    <div class="container split">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" alt="Pareja" style="border-radius:1rem;height:360px;object-fit:cover" />
+      <div>
+        <h2>Nuestra historia</h2>
+        <p>Nos conocimos en 2019 y desde entonces compartimos aventuras, viajes y muchos cafés. Este sitio es para compartir los detalles de nuestro día especial y organizar todo para celebrarlo juntos.</p>
+        <p>¡Gracias por acompañarnos en este momento tan importante!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria">
+    <div class="container">
+      <h2>Galería</h2>
+      <div class="gallery">
+        <img src="https://picsum.photos/seed/wed1/800/600" alt="foto" />
+        <img src="https://picsum.photos/seed/wed2/800/600" alt="foto" />
+        <img src="https://picsum.photos/seed/wed3/800/600" alt="foto" />
+        <img src="https://picsum.photos/seed/wed4/800/600" alt="foto" />
+        <img src="https://picsum.photos/seed/wed5/800/600" alt="foto" />
+        <img src="https://picsum.photos/seed/wed6/800/600" alt="foto" />
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section id="rsvp">
+    <div class="container" style="max-width:760px">
+      <h2>Confirmar asistencia (RSVP)</h2>
+      <p class="muted" style="text-align:center;margin-top:-.5rem">Por favor confirma antes del <strong>30 de mayo</strong>.</p>
+      <!-- Opción A: Formspree (cambia TU_ID) -->
+      <!-- <form action="https://formspree.io/f/TU_ID" method="POST" class="card" id="rsvp-form"> -->
+      <!-- Opción B: simulación local -->
+      <form class="card" id="rsvp-form">
+        <div style="display:grid;gap:.8rem">
+          <label>Nombre completo<br/><input class="input" name="name" required placeholder="Tu nombre"></label>
+          <label>Correo<br/><input class="input" type="email" name="email" required placeholder="tucorreo@email.com"></label>
+          <label>Asistencia<br/>
+            <select class="input" name="attending">
+              <option value="sí">Sí asistiré</option>
+              <option value="no">No podré asistir</option>
+            </select>
+          </label>
+          <label>Mensaje (opcional)<br/><textarea class="input" name="message" rows="4" placeholder="¿Alguna nota para los novios?"></textarea></label>
+          <button class="btn" type="submit">Enviar confirmación</button>
+          <p id="thanks" class="muted" style="display:none;margin:0">¡Gracias por confirmar! 🎉</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Hecho con ♥ por Carlos & Pareja — Fotografías de ejemplo.</p>
+      <p>© <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <script>
+    // ==== CONFIGURA TU FECHA AQUÍ ====
+    const weddingISO = '2026-06-20T17:00:00'; // YYYY-MM-DDTHH:mm:ss
+
+    // ==== Countdown simple ====
+    const $cd = document.getElementById('countdown');
+    const fmt = (n)=>String(n).padStart(2,'0');
+    function renderCountdown(){
+      const target = new Date(weddingISO).getTime();
+      const now = Date.now();
+      const total = Math.max(0, target - now);
+      const days = Math.floor(total/86400000);
+      const hours = Math.floor((total/3600000)%24);
+      const minutes = Math.floor((total/60000)%60);
+      const seconds = Math.floor((total/1000)%60);
+      $cd.innerHTML = ['Días','Horas','Min','Seg']
+        .map((l,i)=>{
+          const val=[days,hours,minutes,seconds][i];
+          return `<div class="tile"><div class="num">${fmt(val)}</div><div class="muted" style="font-size:.8rem">${l}</div></div>`
+        }).join('');
+    }
+    renderCountdown();
+    setInterval(renderCountdown, 1000);
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // RSVP fake submit (para demo). Si usas Formspree, quita este listener.
+    document.getElementById('rsvp-form').addEventListener('submit', function(e){
+      if(this.getAttribute('action')) return; // si tiene action real, no interceptar
+      e.preventDefault();
+      document.getElementById('thanks').style.display='block';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
